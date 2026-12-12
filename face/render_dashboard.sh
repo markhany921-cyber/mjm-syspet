@@ -14,9 +14,9 @@ bar_width() {
   [[ "$x" =~ ^[0-9]+([.][0-9]+)?$ ]] && n="$(awk -v x="$x" 'BEGIN{if(x<0)x=0;if(x>100)x=100;printf "%d",x}')"
   printf '%s' "$n"
 }
-
+# Read the current pet mood to determine the dashboard appearance.
 mood="$(getv mood starting)"
-case "$mood" in
+case "$mood" in #checks the value stored in the mood variable and executes
   happy) mood_class=happy; mood_label=HAPPY; mood_message="Everything looks good. Your system is feeling great!";;
   tired) mood_class=tired; mood_label=TIRED; mood_message="Your CPU or system load is high. Consider taking a break.";;
   hungry) mood_class=hungry; mood_label=HUNGRY; mood_message="Disk space is running low. Time to clean up storage.";;
