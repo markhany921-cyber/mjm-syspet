@@ -17,3 +17,4 @@ brain_once() {
 }
 if [[ "${1:-}" == --once ]]; then brain_once; exit 0; fi
 while true; do brain_once || log_event ERROR "Brain failed"; sleep 10; done
+# Brain module: analyzes CPU activity and predicts system mood.
