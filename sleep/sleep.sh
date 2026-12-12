@@ -20,4 +20,3 @@ sleep_once() {
 }
 if [[ "${1:-}" == --once ]]; then sleep_once; exit 0; fi
 while true; do sleep_once || log_event ERROR "Sleep detector failed"; sleep 5; done
-#fffffff
